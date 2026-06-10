@@ -1,0 +1,22 @@
+<svg width="1200" height="720" viewBox="0 0 1200 720" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">Goa taxi service illustration</title>
+  <desc id="desc">A clean taxi service scene with Goa coastline colors, airport route markers and family travel cues.</desc>
+  <rect width="1200" height="720" fill="#F0FDF4"/>
+  <path d="M0 480C160 420 260 438 405 468C586 506 714 579 908 548C1034 528 1109 470 1200 454V720H0V480Z" fill="#0F6B4F"/>
+  <path d="M0 530C174 485 280 507 430 535C620 570 780 640 970 597C1071 574 1137 532 1200 520V720H0V530Z" fill="#0A4B39"/>
+  <circle cx="986" cy="118" r="68" fill="#F6D365"/>
+  <path d="M180 190H420L500 290H720C766 290 806 320 818 364L836 430H166L180 190Z" fill="white" stroke="#0F6B4F" stroke-width="12" stroke-linejoin="round"/>
+  <path d="M430 204L500 290H651L611 204H430Z" fill="#DFF7ED" stroke="#0F6B4F" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M210 214H390L455 290H202L210 214Z" fill="#DFF7ED" stroke="#0F6B4F" stroke-width="10" stroke-linejoin="round"/>
+  <rect x="155" y="390" width="700" height="74" rx="32" fill="#C49A34"/>
+  <circle cx="287" cy="464" r="58" fill="#14201C"/>
+  <circle cx="287" cy="464" r="25" fill="white"/>
+  <circle cx="690" cy="464" r="58" fill="#14201C"/>
+  <circle cx="690" cy="464" r="25" fill="white"/>
+  <rect x="514" y="330" width="160" height="54" rx="12" fill="#0F6B4F"/>
+  <text x="594" y="365" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" fill="white">GOA TAXI</text>
+  <path d="M930 320C930 253 984 199 1051 199C1118 199 1172 253 1172 320C1172 409 1051 524 1051 524C1051 524 930 409 930 320Z" fill="white" stroke="#C49A34" stroke-width="12"/>
+  <circle cx="1051" cy="320" r="44" fill="#0F6B4F"/>
+  <path d="M1010 594C970 584 932 572 898 558" stroke="#F6D365" stroke-width="10" stroke-linecap="round" stroke-dasharray="2 24"/>
+  <path d="M854 535C824 518 797 500 770 480" stroke="#F6D365" stroke-width="10" stroke-linecap="round" stroke-dasharray="2 24"/>
+</svg>

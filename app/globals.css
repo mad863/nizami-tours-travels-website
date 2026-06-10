@@ -1,0 +1,37 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #ffffff;
+  color: #14201c;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body::selection {
+  background: #f3dfaa;
+}
+
+.focus-ring {
+  @apply focus:outline-none focus:ring-2 focus:ring-nizamiGold focus:ring-offset-2;
+}
+
+.content-prose p {
+  @apply mb-4 leading-7 text-slate-700;
+}
+
+.content-prose h2 {
+  @apply mb-3 mt-8 text-2xl font-bold text-nizamiInk;
+}
+
+.content-prose h3 {
+  @apply mb-2 mt-6 text-xl font-semibold text-nizamiInk;
+}
