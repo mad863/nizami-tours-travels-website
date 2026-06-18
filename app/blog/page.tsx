@@ -4,6 +4,7 @@ import { ContactSection, InternalLinksSection, SectionHeader } from "@/component
 import { SEOJsonLd } from "@/components/SEOJsonLd";
 import { publishedBlogPosts } from "@/data/blog";
 import { futureBlogIdeas } from "@/data/future-pages";
+import { travelGuides } from "@/data/travel-guides";
 import { breadcrumbsJsonLd, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -32,6 +33,21 @@ export default function BlogIndexPage() {
                 </Link>
               </article>
             ))}
+          </div>
+          <div className="mt-14">
+            <SectionHeader eyebrow="Travel inspiration" title="Goa Travel Guides" description="Premium local guides for beaches, nightlife, culture and choosing the right side of Goa for your stay." />
+            <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+              {travelGuides.map((guide) => (
+                <article className="rounded-lg border border-[#d6b25e]/25 bg-white p-5 shadow-soft" key={guide.slug}>
+                  <p className="text-xs font-bold uppercase tracking-wide text-nizamiGold">Goa guide</p>
+                  <h2 className="mt-2 text-xl font-black text-nizamiInk">{guide.h1}</h2>
+                  <p className="mt-3 line-clamp-4 text-sm leading-6 text-slate-700">{guide.intro}</p>
+                  <Link className="focus-ring mt-5 inline-flex rounded-sm text-sm font-bold text-nizamiGreen" href={guide.slug}>
+                    Read guide
+                  </Link>
+                </article>
+              ))}
+            </div>
           </div>
           <div className="mt-10 rounded-lg border border-dashed border-emerald-200 bg-emerald-50 p-5">
             <h2 className="text-2xl font-black text-nizamiInk">Future Blog Framework</h2>

@@ -4,9 +4,15 @@ const expectedWhatsapp = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "";
 const requiredTextPattern = /XXXXXXXX|example\.com|replace placeholders|customer review placeholder|Google Maps placeholder/i;
 
 const unique = (items) => Array.from(new Set(items));
+const decodeHtmlUrl = (value) =>
+  value
+    .replace(/&amp;/g, "&")
+    .replace(/&quot;/g, "\"")
+    .replace(/&#x27;/g, "'")
+    .replace(/&#39;/g, "'");
 const toAbsolute = (value) => {
   try {
-    return new URL(value, baseUrl);
+    return new URL(decodeHtmlUrl(value), baseUrl);
   } catch {
     return undefined;
   }

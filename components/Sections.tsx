@@ -1,15 +1,15 @@
 import Link from "next/link";
 import Image from "next/image";
-import { CheckCircle2, MapPin } from "lucide-react";
+import { CheckCircle2, MapPin, ShieldCheck, Sparkles, Star } from "lucide-react";
 import { business } from "@/data/business";
-import { fleet } from "@/data/fleet";
 import { publishedRoutes } from "@/data/routes";
 import { services } from "@/data/services";
 import { CallNowButton, WhatsAppButton } from "./Buttons";
 import { BookingEnquiryForm } from "./BookingEnquiryForm";
-import { FleetCard, RouteCard, ServiceCard, TestimonialCard } from "./Cards";
+import { RouteCard, ServiceCard } from "./Cards";
 import { FAQAccordion } from "./FAQAccordion";
 import { commonFaqs } from "@/data/faqs";
+import { fleet } from "@/data/fleet";
 import { hasPhoneNumber, hasWhatsappNumber, phoneHref } from "@/lib/whatsapp";
 
 export function SectionHeader({ eyebrow, title, description }: { eyebrow?: string; title: string; description?: string }) {
@@ -24,45 +24,56 @@ export function SectionHeader({ eyebrow, title, description }: { eyebrow?: strin
 
 export function HeroSection() {
   return (
-    <section className="bg-gradient-to-b from-emerald-50 to-white">
-      <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-10 md:grid-cols-[1.1fr_0.9fr] md:py-16">
-        <div>
-          <p className="inline-flex rounded-full border border-emerald-200 bg-white px-3 py-1 text-xs font-bold uppercase tracking-wide text-nizamiGreen">
-            Direct Goa taxi booking
+    <section className="relative min-h-screen overflow-hidden bg-[#06111f] text-white">
+      <Image
+        src="/images/banner/hero-banner.webp"
+        alt="Premium taxi and tour service in Goa"
+        fill
+        priority
+        sizes="100vw"
+        className="luxury-hero-image object-cover"
+      />
+      <div className="absolute inset-0 bg-gradient-to-br from-[#06111f]/95 via-[#06111f]/72 to-[#071426]/45" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_25%,rgba(214,178,94,0.22),transparent_34%),radial-gradient(circle_at_80%_15%,rgba(255,255,255,0.12),transparent_26%)]" />
+
+      <div className="relative mx-auto grid min-h-screen max-w-7xl items-center gap-10 px-4 pb-14 pt-28 md:grid-cols-[1.05fr_0.95fr] lg:pt-32">
+        <div className="luxury-fade-up">
+          <p className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-bold uppercase tracking-[0.28em] text-[#d6b25e] shadow-2xl backdrop-blur-md">
+            <Sparkles className="h-4 w-4" aria-hidden="true" />
+            Luxury Goa Travel
           </p>
-          <h1 className="mt-4 text-4xl font-black leading-tight text-nizamiInk md:text-6xl">Trusted Goa Airport Taxi & Local Cab Service</h1>
-          <p className="mt-5 text-lg leading-8 text-slate-700">
-            Airport transfers, sightseeing tours, family taxis and group travel across Goa.
+          <h1 className="mt-6 max-w-4xl text-5xl font-black leading-[0.98] tracking-normal text-white md:text-7xl">
+            Premium Taxi & Tour Service in Goa
+          </h1>
+          <p className="mt-6 max-w-3xl text-lg font-medium leading-8 text-slate-100 md:text-2xl">
+            Airport Transfers • Sightseeing Tours • Tempo Traveller • Family Trips • Outstation Travel
           </p>
-          <div className="mt-6 grid gap-3 sm:flex">
+          <div className="mt-8 grid gap-3 sm:flex">
             <WhatsAppButton />
             <CallNowButton />
           </div>
-          <div className="mt-6 grid gap-3 text-sm text-slate-700 sm:grid-cols-3">
-            {["Dabolim & Mopa airport", "Family and group vehicles", "Clear estimate before booking"].map((item) => (
-              <div className="flex items-center gap-2" key={item}>
-                <CheckCircle2 className="h-5 w-5 text-nizamiGreen" aria-hidden="true" />
+          <div className="mt-8 grid gap-3 text-sm text-slate-100 sm:grid-cols-3">
+            {["Dabolim & Mopa airport", "Premium family fleet", "Goa, Karnataka, Maharashtra, Kerala"].map((item) => (
+              <div className="flex items-center gap-2 rounded-lg border border-white/10 bg-white/10 p-3 backdrop-blur-md" key={item}>
+                <ShieldCheck className="h-5 w-5 shrink-0 text-[#d6b25e]" aria-hidden="true" />
                 <span>{item}</span>
               </div>
             ))}
           </div>
         </div>
-        <div className="overflow-hidden rounded-lg border border-emerald-100 bg-white shadow-soft">
-          {/* Replace this clean placeholder visual with real vehicle photos when available. */}
-          <Image
-            src="/images/goa-taxi-hero.svg"
-            alt="Taxi service in Goa for airport transfers, families and group travel"
-            width={1200}
-            height={720}
-            priority
-            className="h-48 w-full object-cover"
-          />
-          <div className="p-5">
-          <p className="text-lg font-black text-nizamiInk">Quick Booking Enquiry</p>
-          <p className="mt-1 text-sm text-slate-600">Send trip details directly on WhatsApp.</p>
-          <div className="mt-4">
-            <BookingEnquiryForm />
+
+        <div className="luxury-fade-up luxury-delay rounded-3xl border border-white/20 bg-white/12 p-5 shadow-[0_30px_90px_rgba(0,0,0,0.38)] backdrop-blur-xl md:p-6">
+          <div className="mb-5 flex items-center justify-between gap-4">
+            <div>
+              <p className="text-sm font-bold uppercase tracking-[0.24em] text-[#d6b25e]">Reserve your ride</p>
+              <p className="mt-2 text-2xl font-black text-white">Luxury Booking Enquiry</p>
+            </div>
+            <div className="hidden rounded-2xl border border-[#d6b25e]/30 bg-[#d6b25e]/15 px-4 py-3 text-sm font-bold text-[#f5dfaa] sm:block">
+              WhatsApp first
+            </div>
           </div>
+          <div className="[&_form]:border-white/15 [&_form]:bg-white/95 [&_form]:shadow-none">
+            <BookingEnquiryForm />
           </div>
         </div>
       </div>
@@ -108,12 +119,126 @@ export function PopularRoutesSection() {
 export function FleetSection({ limit }: { limit?: number }) {
   const vehicles = limit ? fleet.slice(0, limit) : fleet;
   return (
-    <section className="px-4 py-12">
-      <div className="mx-auto max-w-6xl">
-        <SectionHeader eyebrow="Fleet" title="Vehicles for Couples, Families and Groups" description="Choose based on passengers, luggage and travel distance. Final vehicle availability is confirmed before booking." />
-        <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+    <section className="bg-[#071426] px-4 py-20 text-white">
+      <div className="mx-auto max-w-7xl">
+        <div className="mx-auto max-w-3xl text-center">
+          <p className="text-sm font-bold uppercase tracking-[0.28em] text-[#d6b25e]">Premium fleet</p>
+          <h2 className="mt-3 text-4xl font-black md:text-5xl">Choose Your Perfect Ride</h2>
+          <p className="mt-4 text-base leading-7 text-slate-300">Luxury comfort for couples, families and groups across Goa and nearby states.</p>
+        </div>
+        <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
           {vehicles.map((vehicle) => (
-            <FleetCard key={vehicle.name} vehicle={vehicle} />
+            <article
+              className="group overflow-hidden rounded-3xl border border-white/10 bg-white/[0.06] shadow-[0_24px_70px_rgba(0,0,0,0.25)] transition duration-500 hover:-translate-y-2 hover:border-[#d6b25e]/60 hover:bg-white/[0.09]"
+              key={vehicle.name}
+            >
+              <div className="relative h-52 overflow-hidden">
+                {vehicle.image ? (
+                  <Image src={vehicle.image} alt={`${vehicle.name} taxi in Goa`} fill sizes="(min-width: 1280px) 17vw, (min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" className="object-cover transition duration-700 group-hover:scale-110" />
+                ) : (
+                  <div className="flex h-full flex-col items-center justify-center bg-gradient-to-br from-[#071426] via-[#10233b] to-[#071426] px-5 text-center">
+                    <Sparkles className="h-9 w-9 text-[#d6b25e]" aria-hidden="true" />
+                    <p className="mt-3 text-xs font-bold uppercase tracking-[0.24em] text-[#d6b25e]">Image Coming Soon</p>
+                    <p className="mt-2 text-sm leading-5 text-slate-200">Real vehicle photo will be added after confirmation.</p>
+                  </div>
+                )}
+                <div className="absolute inset-0 bg-gradient-to-t from-[#06111f] via-transparent to-transparent" />
+              </div>
+              <div className="p-5">
+                <h3 className="text-xl font-black text-white">{vehicle.name}</h3>
+                <dl className="mt-4 grid gap-3 text-sm text-slate-200">
+                  <div><dt className="font-bold text-[#d6b25e]">Capacity</dt><dd>{vehicle.seating}</dd></div>
+                  <div><dt className="font-bold text-[#d6b25e]">Luggage</dt><dd>{vehicle.luggage}</dd></div>
+                  <div><dt className="font-bold text-[#d6b25e]">AC</dt><dd>{vehicle.ac}</dd></div>
+                  <div><dt className="font-bold text-[#d6b25e]">Best for</dt><dd>{vehicle.bestFor}</dd></div>
+                </dl>
+                <div className="mt-5">
+                  <WhatsAppButton label="Book Vehicle" message={`Hi Nizami Tours And Travels, I want to book ${vehicle.name} in Goa. Please share availability and price.`} />
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function DestinationsSection() {
+  const destinations = [
+    ["Agonda", "/images/gallery/agonda-beach.jpg"],
+    ["Benaulim", "/images/gallery/benaulim-beach 1.jpg"],
+    ["Betul", "/images/gallery/betul-bridge.jpeg"],
+    ["Cabo de Rama", "/images/gallery/cabo-de-rama-cliff.jpg"],
+    ["Cavelossim", "/images/gallery/cavelossim-beach.jpeg"],
+    ["Bogmalo", "/images/gallery/vasco-da-gama-bogmalo.jpg"]
+  ];
+
+  return (
+    <section className="bg-white px-4 py-20">
+      <div className="mx-auto max-w-7xl">
+        <SectionHeader eyebrow="Goa destinations" title="Curated Routes, Beaches & Getaways" description="Airport transfers, beach drops, temple trips, waterfall tours and outstation travel with comfortable vehicles." />
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {destinations.map(([name, image]) => (
+            <article className="group relative h-72 overflow-hidden rounded-3xl shadow-[0_24px_60px_rgba(7,20,38,0.14)]" key={name}>
+              <Image src={image} alt={`${name} taxi and tour destination`} fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover transition duration-700 group-hover:scale-110" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#06111f]/90 via-[#06111f]/20 to-transparent" />
+              <div className="absolute bottom-0 left-0 right-0 p-6">
+                <p className="text-sm font-bold uppercase tracking-[0.22em] text-[#d6b25e]">Taxi tour</p>
+                <h3 className="mt-2 text-3xl font-black text-white">{name}</h3>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function GallerySection() {
+  const gallery = [
+    { src: "/images/gallery/agonda-beach.jpg", title: "Agonda Beach" },
+    { src: "/images/gallery/agonda-beach 1.jpeg", title: "Agonda Beach" },
+    { src: "/images/gallery/agonda-village.jpg", title: "Agonda Village" },
+    { src: "/images/gallery/benaukim-beach-sunset.jpeg", title: "Benaulim Beach Sunset" },
+    { src: "/images/gallery/benaulim-beach 1.jpg", title: "Benaulim Beach" },
+    { src: "/images/gallery/benaulim-beach2.jpg", title: "Benaulim Beach" },
+    { src: "/images/gallery/betul-bridge.jpeg", title: "Betul Bridge" },
+    { src: "/images/gallery/betul-morning.jpeg", title: "Betul Morning" },
+    { src: "/images/gallery/cabo-de-rama-beach1.jpg", title: "Cabo de Rama Beach" },
+    { src: "/images/gallery/cabo-de-rama-cliff.jpg", title: "Cabo de Rama Cliff" },
+    { src: "/images/gallery/cabo-de-rama-serene.jpg", title: "Cabo de Rama" },
+    { src: "/images/gallery/cavelossim-beach.jpeg", title: "Cavelossim Beach" },
+    { src: "/images/gallery/vasco-da-gama-bogmalo.jpg", title: "Bogmalo Beach, Vasco da Gama" }
+  ];
+
+  return (
+    <section className="bg-[#06111f] px-4 py-20 text-white">
+      <div className="mx-auto max-w-7xl">
+        <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+          <div>
+            <p className="text-sm font-bold uppercase tracking-[0.28em] text-[#d6b25e]">Gallery</p>
+            <h2 className="mt-3 text-4xl font-black md:text-5xl">Travel Moments Across the Coast</h2>
+          </div>
+          <p className="max-w-xl text-sm leading-6 text-slate-300">Explore comfortable Goa airport transfers, sightseeing tours, beach trips and outstation journeys.</p>
+        </div>
+        <div className="mt-12 columns-1 gap-5 sm:columns-2 lg:columns-3">
+          {gallery.map((item, index) => (
+            <figure className="group mb-5 break-inside-avoid overflow-hidden rounded-3xl border border-white/10 bg-white/[0.06] shadow-2xl" key={item.src}>
+              <div className={`relative ${index % 3 === 1 ? "h-96" : "h-72"}`}>
+                <Image
+                  src={item.src}
+                  alt={`${item.title} travel photograph by Nizami Tours and Travels Goa`}
+                  fill
+                  loading="lazy"
+                  quality={90}
+                  sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                  className="object-cover transition duration-700 group-hover:scale-110"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#06111f]/75 to-transparent opacity-80 transition group-hover:opacity-40" />
+                <figcaption className="absolute bottom-0 left-0 right-0 p-5 text-lg font-black text-white">{item.title}</figcaption>
+              </div>
+            </figure>
           ))}
         </div>
       </div>
@@ -150,25 +275,24 @@ export function WhyChooseUsSection() {
 
 export function ReviewsSection() {
   return (
-    <section className="bg-emerald-50 px-4 py-12">
-      <div className="mx-auto max-w-6xl">
-        <SectionHeader eyebrow="Reviews" title="Customer Reviews" description="Verified customer reviews will be added only after customers share permission to publish them." />
-        <div className="mt-8 grid gap-4 md:grid-cols-3">
-          <TestimonialCard
-            name="Review policy"
-            context="Verified customers only"
-            quote="We publish only genuine customer feedback from completed bookings. No invented ratings or testimonials are used on this website."
-          />
-          <TestimonialCard
-            name="Family travel"
-            context="Airport and hotel transfers"
-            quote="For family bookings, share passenger count, luggage and hotel details so the most suitable vehicle can be suggested before confirmation."
-          />
-          <TestimonialCard
-            name="Group travel"
-            context="Winger and Tempo Traveller enquiries"
-            quote="For group trips, send the itinerary and luggage details early so availability can be checked for the right seating capacity."
-          />
+    <section className="bg-[#f8fafc] px-4 py-20">
+      <div className="mx-auto max-w-7xl">
+        <SectionHeader eyebrow="Testimonials" title="Google Reviews Coming Soon" description="Real customer reviews will be added only after they are available and approved. No fake reviews are used." />
+        <div className="mt-10 grid gap-5 md:grid-cols-3">
+          {[
+            ["Verified reviews only", "Google review cards will be connected when genuine customer feedback is available."],
+            ["Family-first service", "Share passenger count, luggage and hotel details so the right vehicle can be suggested."],
+            ["Group travel ready", "Winger and Tempo Traveller enquiries are handled with itinerary and luggage planning."]
+          ].map(([title, copy]) => (
+            <article className="rounded-3xl border border-slate-200 bg-white p-6 shadow-[0_22px_55px_rgba(7,20,38,0.08)]" key={title}>
+              <div className="flex gap-1 text-[#d6b25e]" aria-hidden="true">
+                {[0, 1, 2, 3, 4].map((star) => <Star className="h-5 w-5 fill-current" key={star} />)}
+              </div>
+              <h3 className="mt-5 text-xl font-black text-[#071426]">{title}</h3>
+              <p className="mt-3 text-sm leading-6 text-slate-600">{copy}</p>
+              <p className="mt-5 text-xs font-bold uppercase tracking-[0.22em] text-[#d6b25e]">Google reviews</p>
+            </article>
+          ))}
         </div>
       </div>
     </section>

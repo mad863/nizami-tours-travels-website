@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { publishedBlogPosts } from "@/data/blog";
 import { publishedRoutes } from "@/data/routes";
+import { travelGuides } from "@/data/travel-guides";
 import { absoluteUrl } from "@/lib/seo";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -36,6 +37,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(post.date),
       changeFrequency: "monthly" as const,
       priority: 0.7
+    })),
+    ...travelGuides.map((guide) => ({
+      url: absoluteUrl(guide.slug),
+      lastModified: new Date(),
+      changeFrequency: "monthly" as const,
+      priority: 0.76
     }))
   ];
 }

@@ -4,9 +4,9 @@ import { SEOJsonLd } from "@/components/SEOJsonLd";
 import { breadcrumbsJsonLd, pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Taxi Fleet in Goa | Innova, Ertiga, Carens, Winger & Tempo Traveller",
+  title: "Taxi Fleet in Goa | Innova, Ertiga, Venue, Carens, Winger & Tempo Traveller",
   description:
-    "View Goa taxi fleet options including Toyota Innova Crysta, Kia Carens, Suzuki Ertiga, Tata Winger 16 seater and Tempo Traveller 24 seater.",
+    "View Goa taxi fleet options including Toyota Innova Crysta, Suzuki Ertiga, Tempo Traveller, Hyundai Venue, Kia Carens and Tata Winger.",
   path: "/fleet"
 });
 

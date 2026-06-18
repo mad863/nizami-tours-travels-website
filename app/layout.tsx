@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { FloatingWhatsAppButton } from "@/components/Buttons";
+import { FloatingCallButton, FloatingWhatsAppButton } from "@/components/Buttons";
 import { SEOJsonLd } from "@/components/SEOJsonLd";
 import { business } from "@/data/business";
 import { localBusinessJsonLd } from "@/lib/seo";
@@ -27,6 +27,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
         <Header />
         <main>{children}</main>
         <Footer />
+        <FloatingCallButton />
         <FloatingWhatsAppButton />
       </body>
     </html>

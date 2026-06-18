@@ -4,6 +4,8 @@ out
 dist
 .env*.local
 *.log
+.DS_Store
+public:images:/
 /desktop-home.png
 /mobile-home.png
 /audit-mobile-home.png

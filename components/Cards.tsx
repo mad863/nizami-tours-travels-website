@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowRight, Briefcase, Users } from "lucide-react";
 import type { Service } from "@/data/services";
 import type { RoutePage } from "@/data/routes";
@@ -42,7 +43,26 @@ export function RouteCard({ route }: { route: RoutePage }) {
 
 export function FleetCard({ vehicle }: { vehicle: Vehicle }) {
   return (
-    <article className="rounded-lg border border-emerald-100 bg-white p-5 shadow-soft">
+    <article className="overflow-hidden rounded-lg border border-emerald-100 bg-white shadow-soft">
+      <div className="relative h-52 overflow-hidden bg-[#071426]">
+        {vehicle.image ? (
+          <Image
+            src={vehicle.image}
+            alt={`${vehicle.name} taxi in Goa`}
+            fill
+            sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+            className="object-cover"
+          />
+        ) : (
+          <div className="flex h-full flex-col items-center justify-center bg-gradient-to-br from-[#071426] via-[#10233b] to-[#071426] px-6 text-center text-white">
+            <Users className="h-10 w-10 text-nizamiGold" aria-hidden="true" />
+            <p className="mt-3 text-xs font-bold uppercase tracking-[0.28em] text-nizamiGold">Image Coming Soon</p>
+            <p className="mt-2 text-sm text-slate-200">Real vehicle photo will be added after confirmation.</p>
+          </div>
+        )}
+        <div className="absolute inset-0 bg-gradient-to-t from-[#06111f]/70 via-transparent to-transparent" />
+      </div>
+      <div className="p-5">
       <div className="flex items-start justify-between gap-3">
         <h3 className="text-xl font-black text-nizamiInk">{vehicle.name}</h3>
         <Users className="h-6 w-6 text-nizamiGold" aria-hidden="true" />
@@ -67,6 +87,7 @@ export function FleetCard({ vehicle }: { vehicle: Vehicle }) {
       </dl>
       <div className="mt-5">
         <WhatsAppButton label="Book this vehicle" message={`Hi Nizami Tours And Travels, I want to book ${vehicle.name} in Goa. Please share availability and price.`} />
+      </div>
       </div>
     </article>
   );

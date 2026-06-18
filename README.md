@@ -92,7 +92,7 @@ NEXT_PUBLIC_JUSTDIAL_URL="https://jsdl.in/DT-26RLDCEV4AR"
 
 - Update `NEXT_PUBLIC_SITE_URL` when the custom domain is connected.
 - Keep `NEXT_PUBLIC_GOOGLE_MAPS_EMBED_URL` empty until the real Google Maps Business Profile/embed exists.
-- Replace clean vehicle image placeholders with real vehicle photos in `public/images`.
+- Update vehicle and gallery photos in `public/images` when newer business photos are available.
 - Add genuine customer reviews only after permission.
 
 ## Adding new SEO pages safely
